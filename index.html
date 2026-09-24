@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#1e3a8a">
+    
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMWUzYThhIi8+PHRleHQgeD0iNTAiIHk9IjY4IiBmb250LXNpemU9IjUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7wn42yPC90ZXh0Pjwvc3ZnPg==">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMWUzYThhIi8+PHRleHQgeD0iNTAiIHk9IjY4IiBmb250LXNpemU9IjUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7wn42yPC90ZXh0Pjwvc3ZnPg==">
+    
+    <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22Suivi%20CBT%22%2C%22short_name%22%3A%22CBT%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f1f5f9%22%2C%22theme_color%22%3A%22%231e3a8a%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMWUzYThhIi8%2BPHRleHQgeD0iNTAiIHk9IjY4IiBmb250LXNpemU9IjUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7wn42yPC90ZXh0Pjwvc3ZnPg%3D%3D%22%2C%22sizes%22%3A%22192x192%20512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+    
+    <title>Suivi Cantines CBT</title>
+    <style>
+        :root { --primary: #1e3a8a; --primary-light: #3b82f6; --accent: #10b981; --danger: #ef4444; --warning: #f59e0b; --border: #e2e8f0; --bg: #f1f5f9; --text: #0f172a; --card-bg: #ffffff; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; padding: 10px 10px 80px 10px; background: var(--bg); color: var(--text); }
+        .container { max-width: 650px; margin: auto; background: var(--card-bg); padding: 25px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        h2 { color: var(--primary); text-align: center; font-size: 22px; margin: 0 0 5px 0; font-weight: 800; }
+        .subtitle { text-align: center; font-size: 13px; color: #64748b; margin-bottom: 25px; font-weight: 500; }
+        .budget-tracker { position: sticky; top: 0; z-index: 100; background: white; padding: 15px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); margin-bottom: 20px; border: 1px solid var(--border); }
+        .budget-header { display: flex; justify-content: space-between; font-size: 14px; font-weight: bold; margin-bottom: 8px; color: var(--primary); }
+        .progress-bar-bg { background: #e2e8f0; height: 10px; border-radius: 10px; overflow: hidden; }
+        .progress-bar-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.4s ease, background 0.4s ease; }
+        h3 { color: var(--primary); font-size: 17px; border-bottom: 2px solid var(--bg); padding-bottom: 8px; margin-top: 25px; }
+        label { font-weight: 600; font-size: 13px; display: block; margin-top: 12px; margin-bottom: 6px; color: #334155; }
+        input, select { width: 100%; padding: 14px; font-size: 16px; border: 1.5px solid var(--border); border-radius: 10px; box-sizing: border-box; background-color: #f8fafc; transition: all 0.2s ease; }
+        input:focus, select:focus { border-color: var(--primary-light); outline: none; background-color: #fff; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+        .uppercase-input { text-transform: uppercase; }
+        .section { background: var(--card-bg); padding: 0; margin-bottom: 15px; }
+        .accordion-header { background: #f8fafc; color: var(--text); padding: 16px; font-size: 16px; font-weight: 700; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; transition: all 0.2s; }
+        .accordion-header:hover { background: #e2e8f0; }
+        .accordion-body { display: none; background: #ffffff; border: 1px solid var(--border); border-top: none; padding: 15px; border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; margin-top: -12px; margin-bottom: 15px; }
+        .achat-box { background: #f8fafc; border: 1px solid var(--border); padding: 15px; border-radius: 10px; margin-bottom: 12px; }
+        .achat-title { font-size: 13px; font-weight: 800; color: var(--primary); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .btn-toggle-comp { background: #e2e8f0; color: #475569; border: none; padding: 10px 15px; font-size: 13px; font-weight: bold; border-radius: 8px; cursor: pointer; width: 100%; }
+        .summary { background: linear-gradient(135deg, #f0f9ff, #e0f2fe); border: 1px solid #bae6fd; padding: 18px; border-radius: 12px; font-weight: bold; font-size: 15px; margin-top: 20px; color: var(--primary); }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 12px; }
+        th, td { border: 1px solid var(--border); padding: 9px; text-align: left; }
+        th { background-color: var(--primary); color: white; font-weight: 600; }
+        tr:nth-child(even) { background-color: #f8fafc; }
+        .signature-box { margin-top: 30px; display: flex; justify-content: space-between; font-size: 13px; background: #fff; padding: 20px; border-radius: 12px; border: 2px dashed var(--border); }
+        .btn-action { color: white; border: none; padding: 16px; width: 100%; font-size: 16px; font-weight: bold; border-radius: 12px; cursor: pointer; margin-top: 15px; transition: transform 0.1s; }
+        .btn-action:active { transform: scale(0.98); }
+        .btn-primary { background: var(--primary); box-shadow: 0 4px 10px rgba(30,58,138,0.2); }
+        .btn-green { background: var(--accent); box-shadow: 0 4px 10px rgba(16,185,129,0.2); }
+        .btn-red { background: var(--danger); }
+        .btn-excel { background: #059669; }
+        .btn-outline { background: transparent; color: var(--danger); border: 2px solid var(--danger); margin-top: 40px; }
+        .smart-alert { background: #fee2e2; border-left: 5px solid #ef4444; padding: 12px; margin-bottom: 15px; border-radius: 6px; font-size: 13px; color: #991b1b; font-weight: 600; }
+        #preview-section { display: none; margin-top: 20px; }
+        @media print {
+            .btn-action, .btn-toggle-comp, .accordion-header, #form-inputs-container, #preview-actions, .budget-tracker { display: none !important; }
+            #preview-section { display: block !important; border: none; background: white; padding: 0; }
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; padding: 0; max-width: 100%; }
+            .signature-box { border: 1px solid #000; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Suivi Achats CBT</h2>
+    <div class="subtitle">Programme d'Alimentation Scolaire - Gestion & Traçabilité</div>
+    
+    <div class="budget-tracker" id="budget-tracker">
+        <div class="budget-header">
+            <span>Consommation Budget</span>
+            <span id="budget-percent">0%</span>
+        </div>
+        <div class="progress-bar-bg"><div class="progress-bar-fill" id="budget-fill"></div></div>
+        <div style="display:flex; justify-content:space-between; font-size:11px; color:#64748b; margin-top:5px;">
+            <span id="budget-depense">0 F dépensés</span>
+            <span id="budget-restant">0 F restants</span>
+        </div>
+    </div>
+
+    <div id="form-inputs-container">
+        <div class="section">
+            <h3>1. Informations Générales</h3>
+            <label>Commune :</label><input type="text" id="commune" class="uppercase-input" value="SEGBANA" oninput="sauvegarderLocal()">
+            
+            <label>Nom de l'école :</label>
+            <select id="ecole" onchange="sauvegarderLocal()">
+                <option value="" disabled selected>Sélectionner une école...</option>
+                <option value="EPP LIBOUSSOU A">EPP LIBOUSSOU A</option>
+                <option value="EPP LIBOUSSOU B">EPP LIBOUSSOU B</option>
+                <option value="EPP LOUGOU NIAMBARA A">EPP LOUGOU NIAMBARA A</option>
+                <option value="EPP SINWAN BOUMOUSSOU">EPP SINWAN BOUMOUSSOU</option>
+                <option value="EPP FOUAFRANI">EPP FOUAFRANI</option>
+            </select>
+            
+            <label>Mois concerné :</label>
+            <div style="display: flex; gap: 10px;">
+                <select id="mois" onchange="sauvegarderLocal()">
+                    <option value="JANVIER">Janvier</option>
+                    <option value="FÉVRIER">Février</option>
+                    <option value="MARS">Mars</option>
+                    <option value="AVRIL">Avril</option>
+                    <option value="MAI">Mai</option>
+                    <option value="JUIN">Juin</option>
+                    <option value="JUILLET">Juillet</option>
+                    <option value="AOÛT">Août</option>
+                    <option value="SEPTEMBRE" selected>Septembre</option>
+                    <option value="OCTOBRE">Octobre</option>
+                    <option value="NOVEMBRE">Novembre</option>
+                    <option value="DÉCEMBRE">Décembre</option>
+                </select>
+                <select id="annee" onchange="sauvegarderLocal()">
+                    <option value="2025">2025</option>
+                    <option value="2026" selected>2026</option>
+                    <option value="2027">2027</option>
+                    <option value="2028">2028</option>
+                    <option value="2029">2029</option>
+                    <option value="2030">2030</option>
+                </select>
+            </div>
+
+            <label>Rôle de l’agent qui fait la saisie :</label>
+            <select id="role_signataire" onchange="sauvegarderLocal()">
+                <option value="Point Focal Nutrition & chaines de valeur" selected>Point Focal Nutrition & chaines de valeur</option>
+                <option value="Médiateur">Médiateur</option>
+                <option value="Superviseur">Superviseur</option>
+                <option value="Directeur">Directeur</option>
+                <option value="Maître Cantine">Maître Cantine</option>
+            </select>
+            <label>Nom et Prénom :</label><input type="text" id="signataire" placeholder="Entrer le nom complet ici" value="" oninput="sauvegarderLocal()">
+            <label>Nombre d'élèves cantinés :</label><input type="number" inputmode="numeric" id="nb_eleves" placeholder="ex: 150" oninput="calculer()">
+            <label>Le Solde du compte école en début de période (FCFA) :</label><input type="number" inputmode="numeric" id="solde_debut" placeholder="0" oninput="calculer()">
+            <label>Montant transféré par le PAM (FCFA) :</label><input type="number" inputmode="numeric" id="montant_pam" placeholder="0" oninput="calculer()">
+        </div>
+
+        <div class="section">
+            <h3>2. Achats des Vivres de Base</h3>
+            <div id="produits_base_container"></div>
+        </div>
+
+        <div class="section">
+            <h3>3. Produits Hebdomadaires</h3>
+            <label>Légumes feuilles (Nb d'achats) :</label><input type="number" inputmode="numeric" id="hebdo_leg_count" placeholder="0" oninput="genererHebdo('leg')">
+            <div id="hebdo_leg_fields"></div>
+            <label>Carottes (Nb d'achats) :</label><input type="number" inputmode="numeric" id="hebdo_car_count" placeholder="0" oninput="genererHebdo('car')">
+            <div id="hebdo_car_fields"></div>
+            <label>Œufs (Nb d'achats) :</label><input type="number" inputmode="numeric" id="hebdo_oeu_count" placeholder="0" oninput="genererHebdo('oeu')">
+            <div id="hebdo_oeu_fields"></div>
+        </div>
+
+        <button class="btn-action btn-primary" onclick="lancerApercu()">📄 Aperçu et Vérification</button>
+        <button class="btn-action btn-outline" onclick="reinitialiserDonnees()">🗑️ Vider toutes les données du mois</button>
+    </div>
+
+    <div id="preview-section">
+        <div id="smart-alerts-container" style="margin-bottom: 20px;"></div>
+        <div id="preview-content"></div>
+        <div id="preview-actions">
+            <button class="btn-action btn-red" onclick="corrigerDonnees()">❌ Retour pour modifier</button>
+            <button class="btn-action btn-green" onclick="validerEtImprimer()">📥 Imprimer / PDF (Rapport Officiel)</button>
+            <button class="btn-action btn-excel" onclick="exporterCSV()">📊 Exporter les données (Excel/CSV)</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const vivres = ["Maïs", "Sorgho", "Haricot", "Riz", "Huile", "Sel"];
+    const container = document.getElementById("produits_base_container");
+
+    vivres.forEach(v => {
+        container.innerHTML += `
+            <div>
+                <div class="accordion-header" onclick="toggleAccordion('${v}')"><span>📦 ${v}</span><span id="arrow_${v}">▼</span></div>
+                <div class="accordion-body" id="body_${v}">
+                    <div class="achat-box">
+                        <div class="achat-title">Achat Principal</div>
+                        <label>Date :</label><input type="date" id="d_p_${v}" oninput="sauvegarderLocal()">
+                        <label>N° Facture :</label><input type="number" inputmode="numeric" id="f_p_${v}" oninput="sauvegarderLocal()">
+                        <label>Quantité :</label><input type="number" inputmode="numeric" id="q_p_${v}" oninput="calculer()">
+                        <label>P.U (FCFA) :</label><input type="number" inputmode="numeric" id="pu_p_${v}" oninput="calculer()">
+                        <label>Transport (FCFA) :</label><input type="number" inputmode="numeric" id="t_p_${v}" oninput="calculer()">
+                    </div>
+                    <button type="button" class="btn-toggle-comp" onclick="toggleComplementaire('${v}')" id="btn_comp_${v}">➕ Ajouter un achat complémentaire</button>
+                    <div class="achat-box" id="box_c_${v}" style="display:none; margin-top:10px;">
+                        <div class="achat-title">Achat Complémentaire</div>
+                        <label>Date :</label><input type="date" id="d_c_${v}" oninput="sauvegarderLocal()">
+                        <label>N° Facture :</label><input type="number" inputmode="numeric" id="f_c_${v}" oninput="sauvegarderLocal()">
+                        <label>Quantité :</label><input type="number" inputmode="numeric" id="q_c_${v}" oninput="calculer()">
+                        <label>P.U (FCFA) :</label><input type="number" inputmode="numeric" id="pu_c_${v}" oninput="calculer()">
+                        <label>Transport (FCFA) :</label><input type="number" inputmode="numeric" id="t_c_${v}" oninput="calculer()">
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+
+    function toggleAccordion(v) {
+        let body = document.getElementById(`body_${v}`);
+        let arrow = document.getElementById(`arrow_${v}`);
+        if (body.style.display === "block") { body.style.display = "none"; arrow.innerText = "▼"; } 
+        else { body.style.display = "block"; arrow.innerText = "▲"; }
+    }
+
+    function toggleComplementaire(v) {
+        let box = document.getElementById(`box_c_${v}`);
+        let btn = document.getElementById(`btn_comp_${v}`);
+        if (box.style.display === "none") { box.style.display = "block"; btn.innerText = "➖ Retirer l'achat complémentaire"; } 
+        else { box.style.display = "none"; btn.innerText = "➕ Ajouter un achat complémentaire"; document.getElementById(`d_c_${v}`).value = ""; document.getElementById(`f_c_${v}`).value = ""; document.getElementById(`q_c_${v}`).value = ""; document.getElementById(`pu_c_${v}`).value = ""; document.getElementById(`t_c_${v}`).value = ""; calculer(); }
+    }
+
+    document.querySelectorAll('.uppercase-input').forEach(input => { input.addEventListener('input', function() { this.value = this.value.toUpperCase(); }); });
+
+    function genererHebdo(type) {
+        let count = parseInt(document.getElementById(`hebdo_${type}_count`).value) || 0;
+        let fieldsContainer = document.getElementById(`hebdo_${type}_fields`);
+        let nomProduit = type === 'leg' ? 'Légumes feuilles' : (type === 'car' ? 'Carottes' : 'Œufs');
+        let estOeufs = (type === 'oeu');
+        
+        fieldsContainer.innerHTML = "";
+        for(let i = 1; i <= count; i++) {
+            fieldsContainer.innerHTML += `
+                <div class="achat-box">
+                    <div class="achat-title">${nomProduit} - N°${i}</div>
+                    <label>Date :</label><input type="date" id="d_${type}_${i}" oninput="sauvegarderLocal()">
+                    <label>N° Facture :</label><input type="number" inputmode="numeric" id="f_${type}_${i}" oninput="sauvegarderLocal()">
+                    <label>Quantité :</label><input type="number" inputmode="numeric" id="q_${type}_${i}" oninput="calculer()">
+                    ${estOeufs ? `<label>Poids (kg) :</label><input type="number" inputmode="numeric" id="p_oeu_${i}" oninput="calculer()">` : ''}
+                    <label>P.U (FCFA) :</label><input type="number" inputmode="numeric" id="pu_${type}_${i}" oninput="calculer()">
+                    <label>Transport (FCFA) :</label><input type="number" inputmode="numeric" id="t_${type}_${i}" oninput="calculer()">
+                </div>
+            `;
+        }
+        calculer(); sauvegarderLocal();
+    }
+
+    function calculer() {
+        let solde = parseFloat(document.getElementById("solde_debut").value) || 0;
+        let pam = parseFloat(document.getElementById("montant_pam").value) || 0;
+        let nbEleves = parseInt(document.getElementById("nb_eleves").value) || 0;
+        let cumul = solde + pam;
+        let totalDep = 0; let totalPoidsOeufs = 0; let qteCerealesBase = 0; 
+        let recapHtml = ""; let detailsRowsHtml = ""; let vivresActifsList = []; window.csvData = []; 
+
+        vivres.forEach(v => {
+            let totalVivre = 0; let totalQte = 0; let aAchat = false;
+            let qp = parseFloat(document.getElementById(`q_p_${v}`).value) || 0; let pup = parseFloat(document.getElementById(`pu_p_${v}`).value) || 0; let tp = parseFloat(document.getElementById(`t_p_${v}`).value) || 0;
+            if(qp > 0) { 
+                let subP = (qp * pup) + tp; totalVivre += subP; totalQte += qp; aAchat = true;
+                let dp = document.getElementById(`d_p_${v}`).value || "-"; let fp = document.getElementById(`f_p_${v}`).value || "-";
+                detailsRowsHtml += `<tr><td>${v}</td><td>${dp}</td><td>${fp}</td><td>${qp}</td><td>-</td><td>${pup}</td><td>${tp}</td><td><b>${subP}</b></td></tr>`;
+                window.csvData.push([v, dp, fp, qp, "-", pup, tp, subP]);
+                if(v === "Maïs" || v === "Sorgho" || v === "Riz") qteCerealesBase += qp;
+            }
+
+            let qc = parseFloat(document.getElementById(`q_c_${v}`).value) || 0; let puc = parseFloat(document.getElementById(`pu_c_${v}`).value) || 0; let tc = parseFloat(document.getElementById(`t_c_${v}`).value) || 0;
+            if(qc > 0) { 
+                let subC = (qc * puc) + tc; totalVivre += subC; totalQte += qc; aAchat = true;
+                let dc = document.getElementById(`d_c_${v}`).value || "-"; let fc = document.getElementById(`f_c_${v}`).value || "-";
+                detailsRowsHtml += `<tr><td>${v} (Comp)</td><td>${dc}</td><td>${fc}</td><td>${qc}</td><td>-</td><td>${puc}</td><td>${tc}</td><td><b>${subC}</b></td></tr>`;
+                window.csvData.push([v+" (Comp)", dc, fc, qc, "-", puc, tc, subC]);
+                if(v === "Maïs" || v === "Sorgho" || v === "Riz") qteCerealesBase += qc;
+            }
+
+            if(aAchat) vivresActifsList.push(v);
+            totalDep += totalVivre;
+            if(totalQte > 0) recapHtml += `<tr><td><b>${v}</b></td><td>${totalQte}</td><td>${totalVivre.toLocaleString()} F</td></tr>`;
+        });
+
+        const hebdoList = [{ type: 'leg', label: 'Légumes' }, { type: 'car', label: 'Carottes' }, { type: 'oeu', label: 'Œufs' }];
+        hebdoList.forEach(item => {
+            let count = parseInt(document.getElementById(`hebdo_${item.type}_count`).value) || 0; let totalHebdo = 0; let totalQteHebdo = 0; let aAchat = false;
+            for(let i = 1; i <= count; i++) {
+                let q = parseFloat(document.getElementById(`q_${item.type}_${i}`).value) || 0; let pu = parseFloat(document.getElementById(`pu_${item.type}_${i}`).value) || 0; let t = parseFloat(document.getElementById(`t_${item.type}_${i}`).value) || 0; let p = 0;
+                if(item.type === 'oeu') { p = parseFloat(document.getElementById(`p_oeu_${i}`).value) || 0; totalPoidsOeufs += p; }
+                if(q > 0) {
+                    let subH = (q * pu) + t; totalHebdo += subH; totalQteHebdo += q; aAchat = true;
+                    let d = document.getElementById(`d_${item.type}_${i}`).value || "-"; let f = document.getElementById(`f_${item.type}_${i}`).value || "-";
+                    let pStr = item.type === 'oeu' ? `${p} kg` : "-";
+                    detailsRowsHtml += `<tr><td>${item.label}</td><td>${d}</td><td>${f}</td><td>${q}</td><td>${pStr}</td><td>${pu}</td><td>${t}</td><td><b>${subH}</b></td></tr>`;
+                    window.csvData.push([item.label, d, f, q, pStr, pu, t, subH]);
+                }
+            }
+            if(aAchat) vivresActifsList.push(item.label);
+            totalDep += totalHebdo;
+            if(totalQteHebdo > 0) { let lbl = item.type === 'oeu' && totalPoidsOeufs > 0 ? `Œufs (${totalPoidsOeufs} kg)` : item.label; recapHtml += `<tr><td><b>${lbl}</b></td><td>${totalQteHebdo}</td><td>${totalHebdo.toLocaleString()} F</td></tr>`; }
+        });
+
+        let coutEleve = nbEleves > 0 ? (totalDep / nbEleves) : 0; let soldeFin = cumul - totalDep;
+        let percent = cumul > 0 ? Math.min((totalDep / cumul) * 100, 100).toFixed(0) : 0;
+        document.getElementById("budget-percent").innerText = percent + "%";
+        document.getElementById("budget-depense").innerText = totalDep.toLocaleString() + " F dépensés";
+        document.getElementById("budget-restant").innerText = soldeFin.toLocaleString() + " F restants";
+        
+        let fill = document.getElementById("budget-fill"); fill.style.width = percent + "%";
+        if (percent > 100 || soldeFin < 0) { fill.style.background = "var(--danger)"; document.getElementById("budget-percent").style.color = "var(--danger)"; }
+        else if (percent > 85) { fill.style.background = "var(--warning)"; document.getElementById("budget-percent").style.color = "var(--warning)"; }
+        else { fill.style.background = "var(--accent)"; document.getElementById("budget-percent").style.color = "var(--primary)"; }
+
+        window.derniereRecapHtml = recapHtml; window.derniereDetailsRows = detailsRowsHtml; window.vivresActifs = vivresActifsList;
+        window.dernierTotalDep = totalDep; window.dernierCoutEleve = coutEleve; window.dernierSoldeFin = soldeFin; window.dernierCumul = cumul; window.totalPoidsOeufs = totalPoidsOeufs; window.qteCerealesBase = qteCerealesBase;
+
+        sauvegarderLocal(); 
+    }
+
+    function sauvegarderLocal() { document.querySelectorAll('input, select').forEach(input => { if (input.id) localStorage.setItem("cbt_" + input.id, input.value); }); }
+
+    function chargerLocal() {
+        document.querySelectorAll('input, select').forEach(input => { if (input.id && localStorage.getItem("cbt_" + input.id) !== null) { input.value = localStorage.getItem("cbt_" + input.id); } });
+        genererHebdo('leg'); genererHebdo('car'); genererHebdo('oeu');
+        document.querySelectorAll('input').forEach(input => { if (input.id && localStorage.getItem("cbt_" + input.id) !== null) { input.value = localStorage.getItem("cbt_" + input.id); } });
+        calculer();
+    }
+
+    function reinitialiserDonnees() { if(confirm("Êtes-vous sûr de vouloir vider toutes les données saisies ?")) { localStorage.clear(); location.reload(); } }
+    window.onload = chargerLocal;
+
+    function lancerApercu() {
+        calculer();
+        if(window.vivresActifs.length === 0) { alert("Veuillez saisir au moins un achat avant de lancer l'aperçu."); return; }
+
+        let alertesHtml = "";
+        if (window.qteCerealesBase === 0) alertesHtml += `<div class="smart-alert">⚠️ Alerte : Aucun achat de céréales de base n'a été saisi pour ce mois.</div>`;
+        if (window.dernierCoutEleve > 4000) alertesHtml += `<div class="smart-alert">⚠️ Attention : Le coût moyen par élève (${window.dernierCoutEleve.toFixed(0)} F) semble élevé.</div>`;
+        if (window.dernierSoldeFin < 0) alertesHtml += `<div class="smart-alert" style="background:#fef2f2; border-color:#dc2626;">❌ DÉPASSEMENT de ${Math.abs(window.dernierSoldeFin).toLocaleString()} FCFA !</div>`;
+        
+        document.getElementById("smart-alerts-container").innerHTML = alertesHtml;
+
+        actualiserRenduApercu();
+        document.getElementById("budget-tracker").style.display = "none";
+        document.getElementById("form-inputs-container").style.display = "none";
+        document.getElementById("preview-section").style.display = "block";
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function actualiserRenduApercu() {
+        let commune = (document.getElementById("commune").value || "").toUpperCase();
+        let ecole = (document.getElementById("ecole").value || "[ NON RENSEIGNÉ ]").toUpperCase();
+        let mois = (document.getElementById("mois").value || "") + " " + (document.getElementById("annee").value || "");
+        let role = document.getElementById("role_signataire").value; let signataire = document.getElementById("signataire").value || "[ NON RENSEIGNÉ ]";
+        let soldeDebut = document.getElementById("solde_debut").value || "0";
+        let montantPam = document.getElementById("montant_pam").value || "0";
+
+        let tableDetailsHtml = window.derniereDetailsRows ? `<table><thead><tr><th>Produit</th><th>Date</th><th>N° Fact.</th><th>Qte</th><th>Poids</th><th>P.U.</th><th>Transp.</th><th>Total</th></tr></thead><tbody>${window.derniereDetailsRows}</tbody></table>` : `<p>Aucun achat saisi.</p>`;
+
+        let htmlPreview = `
+            <div style="background: white; padding: 20px; border-radius: 12px; border: 1px solid var(--border); font-size: 13px;">
+                <h2 style="font-size:18px; text-transform:uppercase; margin-bottom:15px; border-bottom:2px solid var(--border); padding-bottom:10px;">Rapport d'Achats CBT - ${mois.toUpperCase()}</h2>
+                <p><b>Commune :</b> ${commune} | <b>École :</b> ${ecole} | <b>Élèves cantinés :</b> ${document.getElementById("nb_eleves").value}</p>
+                <p><b>Solde école début période :</b> ${parseFloat(soldeDebut).toLocaleString()} F | <b>Montant transféré par le PAM :</b> ${parseFloat(montantPam).toLocaleString()} F</p>
+                <p><b>Cumul Disponible :</b> ${window.dernierCumul.toLocaleString()} F</p>
+                <h4 style="color:var(--primary); margin-top:20px;">1. Journal Détaillé des Achats</h4>${tableDetailsHtml}
+                <h4 style="color:var(--primary); margin-top:20px;">2. Synthèse Financière par Vivre</h4>
+                <table><tr><th>Produit</th><th>Qte Totale</th><th>Total Dépensé</th></tr>${window.derniereRecapHtml}</table>
+                <div class="summary"><p>Dépenses du Mois : ${window.dernierTotalDep.toLocaleString()} FCFA</p>${window.totalPoidsOeufs > 0 ? `<p>Poids total des œufs : ${window.totalPoidsOeufs} kg</p>` : ''}<p>Coût / élève : ${window.dernierCoutEleve.toLocaleString(undefined, {maximumFractionDigits: 2})} FCFA</p><p>Solde Fin de Mois : ${window.dernierSoldeFin.toLocaleString()} FCFA</p></div>
+                <div class="signature-box"><div style="width:45%;"><b>${role} :</b><br><br><br><span style="text-decoration:underline;">${signataire}</span></div><div style="width:45%; text-align:right;"><b>Le Contrôleur / APE :</b><br><br><br>_____________________</div></div>
+            </div>
+        `;
+        document.getElementById("preview-content").innerHTML = htmlPreview;
+    }
+
+    function corrigerDonnees() { document.getElementById("preview-section").style.display = "none"; document.getElementById("budget-tracker").style.display = "block"; document.getElementById("form-inputs-container").style.display = "block"; window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+    function validerEtImprimer() {
+        actualiserRenduApercu();
+        
+        let originalTitle = document.title;
+        let ecoleStr = (document.getElementById("ecole").value || "Ecole").trim().replace(/ /g, "_");
+        let moisStr = (document.getElementById("mois").value || "Mois") + "_" + (document.getElementById("annee").value || "Annee");
+        document.title = `Rapport_Achats_CBT_${ecoleStr}_${moisStr}`;
+
+        setTimeout(() => { 
+            window.print(); 
+            document.title = originalTitle;
+        }, 400);
+    }
+
+    function exporterCSV() {
+        let mois = (document.getElementById("mois").value || "Mois") + "_" + (document.getElementById("annee").value || "Annee"); 
+        let csvContent = "data:text/csv;charset=utf-8,Produit,Date,Numero Facture,Quantite,Poids (kg),Prix Unitaire,Transport,Total\n";
+        window.csvData.forEach(rowArray => { csvContent += rowArray.join(",") + "\n"; });
+        let encodedUri = encodeURI(csvContent); let link = document.createElement("a"); link.setAttribute("href", encodedUri); link.setAttribute("download", `Achats_Cantine_${mois}.csv`); document.body.appendChild(link); link.click(); document.body.removeChild(link);
+    }
+</script>
+</body>
+</html>
